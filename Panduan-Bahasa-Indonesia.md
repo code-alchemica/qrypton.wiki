@@ -139,16 +139,21 @@ pt, _ := qrypton.OpenAuthenticated(alice.VerifyingKey(), bob, env, []byte("aad")
 defer qrypton.SecureZero(pt)
 ```
 
-### Node.js / TypeScript (Native N-API)
+### Node.js / TypeScript (Native N-API — Node 18+)
 
-```ts
-using rng = new Rng();
-using bob = KemSecretKey.generate(rng);
-using alice = SigningKey.generate(rng);
+```js
+import { Rng, KemSecretKey, SigningKey, sealAuthenticated, openAuthenticated, secureZero } from "./bindings/node/index.mjs";
 
-const env = sealAuthenticated(alice, bob.publicKey, Buffer.from("halo dari Node"), Buffer.from("aad"), rng);
-const pt = openAuthenticated(alice.verifyingKey, bob, env, Buffer.from("aad"));
-secureZero(pt);
+const rng = new Rng();
+const bob = KemSecretKey.generate(rng);
+const alice = SigningKey.generate(rng);
+try {
+  const env = sealAuthenticated(alice, bob.publicKey, Buffer.from("halo dari Node"), Buffer.from("aad"), rng);
+  const pt = openAuthenticated(alice.verifyingKey, bob, env, Buffer.from("aad"));
+  secureZero(pt);
+} finally {
+  alice.close(); bob.close(); rng.close();
+}
 ```
 
 Untuk panduan lengkap **C11, C++20, Java, Swift 6, C#/.NET, dan Ruby**, buka halaman **[Multi-Language Bindings](https://github.com/code-alchemica/qrypton/wiki/Multi-Language-Bindings)** serta repositori benchmark & demo **[`fabrianivan/qrypton-demo`](https://github.com/fabrianivan/qrypton-demo)**.
