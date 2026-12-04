@@ -4,7 +4,7 @@
 
 All foreign bindings call the hardened Rust C11 ABI (`libqrypton_ffi.dylib` / `.so` / `.dll` + `include/qrypton.h`). Every language produces **100% identical `"QRYP"` wire envelopes** — an envelope sealed in Python can be verified and decrypted in Go, Node.js, Java, Swift, C#, Ruby, C, or C++20.
 
-> **Prerequisite:** Either download the prebuilt macOS ARM64 library from [Release `v0.1.0`](https://github.com/code-alchemica/qrypton/releases/tag/v0.1.0) or build from source on Linux/macOS/Windows via `cargo build --release --locked -p qrypton-ffi`.
+> **Prerequisite:** Clone the repository (`git clone https://github.com/code-alchemica/qrypton.git`), then either download the prebuilt macOS ARM64 library from [Release `v0.1.0`](https://github.com/code-alchemica/qrypton/releases/tag/v0.1.0) or build from source on Linux/macOS/Windows via `cargo build --release --locked -p qrypton-ffi`.
 
 ---
 
@@ -107,9 +107,10 @@ with qrypton.Rng() as rng, \
 
 ## 4. Go (`cgo`)
 
-In your project's `go.mod`, point `github.com/qrypton/qrypton-go` to your local checkout of `bindings/go`:
+In your project's `go.mod`, reference `github.com/code-alchemica/qrypton/bindings/go` (and point `replace` to your local checkout of `https://github.com/code-alchemica/qrypton` containing the built `target/release/libqrypton_ffi.*`):
 ```text
-replace github.com/qrypton/qrypton-go => /path/to/qrypton/bindings/go
+require github.com/code-alchemica/qrypton/bindings/go v0.1.0
+replace github.com/code-alchemica/qrypton/bindings/go => /path/to/qrypton/bindings/go
 ```
 
 ```go
@@ -117,7 +118,7 @@ package main
 
 import (
     "fmt"
-    qrypton "github.com/qrypton/qrypton-go"
+    qrypton "github.com/code-alchemica/qrypton/bindings/go"
 )
 
 func main() {

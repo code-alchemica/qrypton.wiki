@@ -400,7 +400,7 @@ import (
 	"fmt"
 	"strings"
 
-	qrypton "github.com/qrypton/qrypton-go"
+	qrypton "github.com/code-alchemica/qrypton/bindings/go"
 	"golang.org/x/crypto/argon2"
 )
 

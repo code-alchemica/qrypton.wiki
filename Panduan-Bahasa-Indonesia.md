@@ -128,6 +128,8 @@ with qrypton.Rng() as rng, qrypton.KemSecretKey.generate(rng) as bob, qrypton.Si
 ### Go (`cgo`)
 
 ```go
+import qrypton "github.com/code-alchemica/qrypton/bindings/go"
+
 rng, _ := qrypton.NewRng(); defer rng.Close()
 bob, _ := qrypton.GenerateKemKeypair(rng); defer bob.Close()
 alice, _ := qrypton.GenerateSigningKeypair(rng); defer alice.Close()
