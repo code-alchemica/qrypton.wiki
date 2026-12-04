@@ -12,9 +12,10 @@ Selamat datang di panduan lengkap **[Qrypton](https://github.com/code-alchemica/
 | :--- | :--- | :---: |
 | **Enkripsi + tanda tangan terotentikasi** (rekomendasi utama untuk API/vault/RPC) | `seal_authenticated` / `open_authenticated` | `0x0002` |
 | **Enkripsi anonim ke kunci publik penerima** | `seal` / `open` | `0x0001` |
-| **Enkripsi file / backup besar secara streaming** (RAM konstan, anti-truncation) | `seal_stream` / `open_stream` | `0x0003` |
-| **Sesi komunikasi dua arah dengan PFS & Post-Compromise Security** | `QryptonSession` (`initiate` / `respond` / `encrypt_message` / `ratchet_send`) | `0x0004` |
-| **Tanda tangan firmware / Root CA jangka panjang** (murni berbasis hash) | `qrypton::sig::root::SlhDsa256f*` / `SlhDsa256s*` | FIPS 205 |
+| **Enkripsi file / backup besar secara streaming** (RAM konstan, anti-truncation) | `seal_stream` / `seal_file` (anonim) & `seal_stream_authenticated` / `seal_file_authenticated` (terotentikasi) | `0x0003` / `0x0005` |
+| **Sesi komunikasi dua arah dengan PFS & Post-Compromise Security** | `QryptonSession` (`initiate` / `initiate_authenticated` / `respond*` / `encrypt_message` / `ratchet_send`) | `0x0004` |
+| **Tanda tangan firmware / Root CA jangka panjang** (murni berbasis hash — tersedia di semua 10 bahasa) | `SlhDsa256f*` / `SlhDsa256s*` | FIPS 205 |
+| **Derivasi kunci zeroizing & enkripsi file simetris RAM konstan** | `hkdf_sha3_512` & `AeadKey` (`encrypt`/`decrypt`/`encrypt_file`/`decrypt_file`) | RFC 5869 / CMT-4 |
 | **Enkripsi berbasis password (PBE) & simpan hash password DB dengan pepper** | Argon2id / scrypt + `QryptonAeadKey` ([Password Security Guide](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide)) | CMT-4 AEAD |
 
 ---

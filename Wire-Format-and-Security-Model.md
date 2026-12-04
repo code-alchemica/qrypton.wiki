@@ -25,6 +25,7 @@ Offset  Size  Field           Value / Rules
 | `0x0002` | `HybridSigncrypted` | `kem_ct (1600 B)` \|\| `aead_ct (>= 72 B)` \|\| `hybrid_sig (64 B Ed25519 \|\| 4627 B ML-DSA-87)` |
 | `0x0003` | `HybridStream` | `7 B preamble + 1600 B kem_ct + 39 B StreamHeader + chunk frames (is_final \|\| u32_be len \|\| aead_ct)` |
 | `0x0004` | `HybridRatchet` | `flag (1 B) \|\| epoch (8 B) \|\| counter (8 B) \|\| [kem_ct + new_pk if flag=1] \|\| aead_ct` |
+| `0x0005` | `HybridStreamAuthenticated` | `7 B preamble + 1600 B kem_ct + 4691 B hybrid_sig + 39 B StreamHeader + chunk frames` *(Verify-before-Decrypt in $O(\text{chunk\_size})$ RAM)* |
 
 Any truncation, unknown suite, wrong version, or extra trailing byte is immediately rejected before cryptographic processing.
 
@@ -40,9 +41,11 @@ Any truncation, unknown suite, wrong version, or extra trailing byte is immediat
 | `QryptonVerifyingKey` (`Ed25519 \|\| ML-DSA-87`) | 2,624 |
 | `QryptonSigningKey` backup seed | 64 |
 | `QryptonSignature` | 4,691 |
-| `SlhDsa256f` (verifying key / signature) | 64 / 49,856 |
-| `SlhDsa256s` (verifying key / signature) | 64 / 29,792 |
+| `SlhDsa256f` (verifying key / secret key / signature) | 64 / 128 / 49,856 |
+| `SlhDsa256s` (verifying key / secret key / signature) | 64 / 128 / 29,792 |
 | `HandshakeInit` / `HandshakeResponse` | 3,200 / 3,200 |
+| `AuthenticatedHandshakeInit` / `AuthenticatedHandshakeResponse` | 7,891 / 7,891 |
+| `HKDF-SHA3-512` max output (`QRYPTON_HKDF_MAX_OUTPUT_LEN`) | 16,320 |
 
 ---
 

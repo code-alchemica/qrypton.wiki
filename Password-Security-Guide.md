@@ -35,6 +35,8 @@ Self-describing binary envelope format:
 
 Binding the header (`magic || kdf_params || salt`) + application `context` into Qrypton's **AAD** guarantees that an attacker cannot silently lower `m_kib` / `N` to force weak derivation or replay a vault blob across different contexts. Always enforce a **minimum KDF policy floor** before running the KDF on untrusted blobs.
 
+> **Large multi-GB vaults:** Once you import the Argon2id/`scrypt`-derived 32-byte key via `AeadKey::from_bytes`, you can also stream arbitrarily large archive files in constant $O(\text{chunk\_size})$ RAM across all 10 languages using `encrypt_file` / `decrypt_file` (`qrypton_aead_encrypt_file` / `qrypton_aead_decrypt_file`), which automatically removes any partial output file on authentication failure.
+
 ### A. Rust (`argon2` + `qrypton`)
 
 Add `argon2 = "0.5"` and `zeroize = "1.9"` alongside `qrypton` in `Cargo.toml`:

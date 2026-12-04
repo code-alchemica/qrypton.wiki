@@ -2,7 +2,18 @@
 
 **Language:** **English** | [Bahasa Indonesia](https://github.com/code-alchemica/qrypton/wiki/Panduan-Bahasa-Indonesia)
 
-You can use Qrypton from **Python, Node.js/TypeScript, Go, Java, C#/.NET, Swift, Ruby, C++20, or C11** — all powered by the same audited Rust cryptography engine (`libqrypton_ffi`). Every language produces **100% identical encrypted envelopes (`"QRYP"`)**, so data encrypted in one language can be verified and decrypted in any other language.
+You can use Qrypton from **Python, Node.js/TypeScript, Go, Java, C#/.NET, Swift, Ruby, C++20, or C11** — all powered by the same audited 72-symbol Rust cryptography engine (`libqrypton_ffi`). Every language produces **100% identical encrypted envelopes (`"QRYP"`)**, so data encrypted in one language can be verified and decrypted in any other language.
+
+### Full Feature Parity Across All 10 Languages
+
+Every binding exposes the complete Qrypton cryptographic suite (zero external dependencies):
+- **Hybrid KEM (`X25519 + ML-KEM-1024`, FIPS 203)** — keygen, deterministic seed backup/restore, SHA3-256 fingerprint (`kid`), encapsulate/decapsulate with implicit rejection
+- **Hybrid Signatures (`Ed25519 + ML-DSA-87`, FIPS 204)** — hedged sign, strict non-short-circuiting AND verify, seed backup/restore, SHA3-256 fingerprint (`kid`)
+- **Stateless Hash-Based Root of Trust (`SLH-DSA-SHAKE-256f` & `256s`, FIPS 205)** — keygen, key export/import (`128 B`), fingerprint, sign (`49,856 B` / `29,792 B`), verify
+- **Zeroizing KDF (`RFC 5869 HKDF-SHA3-512`)** — derives up to 16,320 bytes while wiping all internal HMAC/SHA3 state
+- **CMT-4 Key-Committing AEAD (`XChaCha20-Poly1305`)** — in-memory `encrypt`/`decrypt` + constant-RAM `encrypt_file`/`decrypt_file`
+- **Hybrid Envelopes & STREAM** — `seal`/`open` (`0x0001`), `seal_authenticated`/`open_authenticated` (`0x0002`), in-memory `seal_stream*`/`open_stream*` (`0x0003` & `0x0005`), and constant-RAM **File Streaming** `seal_file*`/`open_file*` (automatically removes partial output on auth/verification error)
+- **PQ Double Ratchet (`Suite 0x0004`)** — both Ephemeral (`initiate`/`respond`) and **Mutually Authenticated** (`initiate_authenticated`/`respond_authenticated`, `7,891 B` signed handshakes), per-message symmetric ratchet (PFS), and on-demand PQ KEM ratchet (PCS)
 
 ---
 
@@ -530,7 +541,7 @@ Because every language calls the same Rust core with exact binary sizes, service
                                                     -> Verifies Ed25519 + ML-DSA-87 BEFORE decrypting
 ```
 
-- **Exact wire sizes:** `KEM Public Key = 1,600 B` · `Signing Verifying Key = 2,624 B` · `Hybrid Signature = 4,691 B` · `PQ Ratchet Handshake = 3,200 B`.
+- **Exact wire sizes:** `KEM Public Key = 1,600 B` · `Signing Verifying Key = 2,624 B` · `Hybrid Signature = 4,691 B` · `SLH-DSA-256f/256s = 49,856 B / 29,792 B` · `PQ Ratchet Handshake = 3,200 B` · `Mutually Auth Handshake = 7,891 B`.
 - **Verify live on your machine:** `./scripts/verify_all_bindings.sh` runs a live **Python → Node.js → Ruby** authenticated relay test.
 
 ---
