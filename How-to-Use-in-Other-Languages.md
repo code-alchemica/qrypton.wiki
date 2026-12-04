@@ -1,33 +1,33 @@
-# Multi-Language Bindings Guide (10 Languages)
+# How to Use Qrypton in Other Languages
 
 **Language:** **English** | [Bahasa Indonesia](https://github.com/code-alchemica/qrypton/wiki/Panduan-Bahasa-Indonesia)
 
-Every non-Rust binding calls Qrypton's single audited Rust core through a hardened C11 ABI (`libqrypton_ffi.dylib` / `.so` / `.dll`). All 10 languages produce **bit-for-bit identical `"QRYP"` wire envelopes** — you can seal data in Python and verify/decrypt it in Go, Node.js, Java, Swift, C#, Ruby, C, C++20, or Rust.
+You can use Qrypton from **Python, Node.js/TypeScript, Go, Java, C#/.NET, Swift, Ruby, C++20, or C11** — all powered by the same audited Rust cryptography engine (`libqrypton_ffi`). Every language produces **100% identical encrypted envelopes (`"QRYP"`)**, so data encrypted in one language can be verified and decrypted in any other language.
 
 ---
 
-## Quick Jump — Pick Your Language
+## Pick Your Language
 
-| Language | Mechanism | External Deps | Jump to Section |
+| Language | How It Connects | Extra Packages | Jump to Guide |
 | :--- | :--- | :---: | :--- |
-| **Rust** | Native crate (`#![forbid(unsafe_code)]`) | None (Cargo) | [Rust Usage Guide](https://github.com/code-alchemica/qrypton/wiki/Rust-Usage-Guide) |
-| **Python 3** | Stdlib `ctypes` | **0** | [1. Python 3](#1-python-3) |
-| **Node.js / TypeScript** | Native N-API C addon + `.d.ts` | **0** | [2. Node.js / TypeScript](#2-nodejs--typescript) |
-| **Go** | `cgo` module | **0** | [3. Go](#3-go) |
-| **Java (JDK 17+)** | Minimal JNI bridge (`AutoCloseable`) | **0** | [4. Java (JDK 17+)](#4-java-jdk-17) |
-| **C# / .NET** | P/Invoke (`SafeHandle`) | **0** | [5. C# / .NET](#5-c--net) |
-| **Swift 6** | SwiftPM + `CQrypton` | **0** | [6. Swift 6](#6-swift-6) |
-| **Ruby** | Stdlib `Fiddle` | **0** | [7. Ruby](#7-ruby) |
-| **C++20** | Header-only RAII (`qrypton.hpp`) | **0** | [8. C++20](#8-c20) |
-| **C11** | Direct C ABI (`qrypton.h`) | **0** | [9. C11](#9-c11) |
+| **Rust** | Native crate (`#![forbid(unsafe_code)]`) | None (Cargo) | [How to Use in Rust](https://github.com/code-alchemica/qrypton/wiki/Rust-Usage-Guide) |
+| **Python 3** | Built-in `ctypes` | **0** | [1. Python 3](#1-python-3) |
+| **Node.js / TypeScript** | Native N-API addon + `.d.ts` | **0** | [2. Node.js / TypeScript](#2-nodejs--typescript) |
+| **Go** | `cgo` Go module | **0** | [3. Go](#3-go) |
+| **Java (JDK 17+)** | Lightweight JNI bridge (`AutoCloseable`) | **0** | [4. Java (JDK 17+)](#4-java-jdk-17) |
+| **C# / .NET** | Built-in P/Invoke (`SafeHandle`) | **0** | [5. C# / .NET](#5-c--net) |
+| **Swift 6** | Swift Package Manager (`SwiftPM`) | **0** | [6. Swift 6](#6-swift-6) |
+| **Ruby** | Built-in `Fiddle` | **0** | [7. Ruby](#7-ruby) |
+| **C++20** | Single RAII header (`qrypton.hpp`) | **0** | [8. C++20](#8-c20) |
+| **C11** | Standard C header (`qrypton.h`) | **0** | [9. C11](#9-c11) |
 
 ---
 
-## Step 0 — Build or Download the Native Library (Do This Once)
+## Step 0 — Build or Download the Core Library (Do This Once)
 
-All 9 foreign bindings need the compiled shared library **`libqrypton_ffi`** (`libqrypton_ffi.dylib` on macOS, `libqrypton_ffi.so` on Linux, `qrypton_ffi.dll` on Windows) plus the binding wrapper from this repo.
+All non-Rust languages call the compiled shared library **`libqrypton_ffi`** (`libqrypton_ffi.dylib` on macOS, `libqrypton_ffi.so` on Linux, `qrypton_ffi.dll` on Windows) plus the language wrapper folder inside this repository.
 
-### Option A — Build From Source (Recommended: Works on Linux, macOS & Windows)
+### Option A — Build From Source (Recommended: Linux, macOS & Windows)
 
 Requires **Rust 1.85+** ([`rustup.rs`](https://rustup.rs)):
 
@@ -37,11 +37,11 @@ cd qrypton
 cargo build --release --locked -p qrypton-ffi
 ```
 
-This creates:
+This generates:
 - `target/release/libqrypton_ffi.dylib` *(macOS)* / `libqrypton_ffi.so` *(Linux)* / `qrypton_ffi.dll` *(Windows)*
-- `include/qrypton.h` *(C11 header)* and `bindings/<language>/` *(all language wrappers)*
+- `include/qrypton.h` *(C header)* and `bindings/<language>/` *(wrapper files for each language)*
 
-Set one helper variable for the examples below (run inside the `qrypton/` directory):
+Set these two variables in your terminal (from inside the `qrypton/` folder) for all examples below:
 
 ```bash
 export QRYPTON_ROOT="$PWD"
@@ -51,9 +51,9 @@ export QRYPTON_LIB_PATH="$QRYPTON_ROOT/target/release/libqrypton_ffi.dylib"
 # export QRYPTON_LIB_PATH="$QRYPTON_ROOT/target/release/libqrypton_ffi.so"
 ```
 
-### Option B — Prebuilt Release Binary (macOS Apple Silicon `arm64` Only)
+### Option B — Prebuilt Download (macOS Apple Silicon `arm64` Only)
 
-If you don't want to install Rust on macOS Apple Silicon, clone the repo for the wrappers and extract the SHA-256-verified prebuilt binary from [Release `v0.1.0`](https://github.com/code-alchemica/qrypton/releases/tag/v0.1.0):
+If you prefer not to install Rust on macOS Apple Silicon, clone the repo for the language wrappers and download the SHA-256-verified prebuilt binary from [Release `v0.1.0`](https://github.com/code-alchemica/qrypton/releases/tag/v0.1.0):
 
 ```bash
 git clone https://github.com/code-alchemica/qrypton.git
@@ -67,13 +67,13 @@ export QRYPTON_ROOT="$PWD"
 export QRYPTON_LIB_PATH="$QRYPTON_ROOT/lib/libqrypton_ffi.dylib"
 ```
 
-> **Quick sanity check:** Run `./scripts/verify_all_bindings.sh` inside `qrypton/` to automatically test every installed language runtime on your machine plus a live **Python → Node.js → Ruby** cross-language relay.
+> **Test everything at once:** Run `./scripts/verify_all_bindings.sh` inside `qrypton/` to automatically test every language runtime installed on your machine plus a live **Python → Node.js → Ruby** encrypted message relay.
 
 ---
 
 ## 1. Python 3
 
-**Requires:** Python 3.9+ (uses stdlib `ctypes` — no `pip install` needed).
+**Requires:** Python 3.9+ (zero `pip install` needed).
 
 ### Save as `app.py`
 
@@ -108,9 +108,9 @@ PYTHONPATH="$QRYPTON_ROOT/bindings/python" QRYPTON_LIB_PATH="$QRYPTON_LIB_PATH" 
 
 ## 2. Node.js / TypeScript
 
-**Requires:** Node.js 18+ and a C compiler (`cc`) to compile the tiny N-API bridge once (no `npm install` needed).
+**Requires:** Node.js 18+ and a C compiler (`cc`) to compile the small native addon once (zero `npm install` needed).
 
-### Step 1 — Compile the N-API addon once (from `$QRYPTON_ROOT`)
+### Step 1 — Compile the native addon once
 
 ```bash
 NODE_INC=$(node -e "const p=require('path'); console.log(p.resolve(process.execPath, '../../include/node'))")
@@ -134,7 +134,7 @@ cc -O3 -bundle -undefined dynamic_lookup \
 
 ### Step 2 — Save as `app.mjs`
 
-*(Uses `try / finally` so it works on **all** Node 18/20/22/24+ versions. On Node 24+ or TypeScript 5.2+, you may also use `using rng = new Rng();`.)*
+*(Uses `try / finally` so it works on all Node 18/20/22/24+ releases. On Node 24+ or TypeScript 5.2+, you can also use `using rng = new Rng();`.)*
 
 ```js
 import {
@@ -176,7 +176,7 @@ node app.mjs
 
 ## 3. Go
 
-**Requires:** Go 1.22+ with `CGO_ENABLED=1` (the `bindings/go` module links directly to `$QRYPTON_ROOT/target/release/libqrypton_ffi.*`).
+**Requires:** Go 1.22+ with `CGO_ENABLED=1` (links directly to `$QRYPTON_ROOT/target/release/libqrypton_ffi.*`).
 
 ### Step 1 — Point your `go.mod` to the local checkout
 
@@ -246,9 +246,9 @@ CGO_ENABLED=1 go run .
 
 ## 4. Java (JDK 17+)
 
-**Requires:** JDK 17+ (`JAVA_HOME` set) and a C compiler (`cc`) to build the minimal JNI bridge once (zero Maven/Gradle dependencies).
+**Requires:** JDK 17+ (`JAVA_HOME` set) and a C compiler (`cc`) to build the small JNI bridge once (zero Maven/Gradle dependencies).
 
-### Step 1 — Compile the Java wrapper & JNI bridge once (from `$QRYPTON_ROOT`)
+### Step 1 — Compile the Java wrapper & JNI bridge once
 
 ```bash
 LIB_DIR=$(dirname "$QRYPTON_LIB_PATH")
@@ -295,10 +295,12 @@ public class App {
 ### Step 3 — Compile & Run
 
 ```bash
-javac -cp "$QRYPTON_ROOT/bindings/java/build" App.java
+javac --release 17 -cp "$QRYPTON_ROOT/bindings/java/build" App.java
 QRYPTON_JNI_LIB_PATH="$QRYPTON_ROOT/bindings/java/build/libqrypton_jni.dylib" \
   java -cp ".:$QRYPTON_ROOT/bindings/java/build" App
 ```
+
+*(On JDK 24+, you can pass `--enable-native-access=ALL-UNNAMED` to silence the native-access notice.)*
 
 ---
 
@@ -388,7 +390,7 @@ print("Swift OK:", String(data: pt, encoding: .utf8)!)
 
 ## 7. Ruby
 
-**Requires:** Ruby 2.6+ (uses stdlib `Fiddle` — zero gems needed).
+**Requires:** Ruby 2.6+ (zero gems needed).
 
 ### Save as `app.rb`
 
@@ -422,7 +424,7 @@ QRYPTON_ROOT="$QRYPTON_ROOT" QRYPTON_LIB_PATH="$QRYPTON_LIB_PATH" ruby app.rb
 
 ## 8. C++20
 
-**Requires:** Any C++20 compiler (`clang++` or `g++`) — uses the header-only RAII wrapper `bindings/cpp/qrypton.hpp` *(all secret handles & `SecureBytes` buffers zeroize automatically on scope exit)*.
+**Requires:** Any C++20 compiler (`clang++` or `g++`) — uses the single RAII header `bindings/cpp/qrypton.hpp` *(all secret handles & `SecureBytes` buffers zeroize automatically on scope exit)*.
 
 ### Save as `app.cpp`
 
@@ -515,9 +517,9 @@ cc -std=c11 -O3 -I"$QRYPTON_ROOT/include" \
 
 ---
 
-## Cross-Language Wire Interoperability
+## Sending Encrypted Data Between Different Languages
 
-Because every binding calls the same Rust C ABI with canonical binary sizes, you can pass keys and envelopes freely between services written in different languages:
+Because every language calls the same Rust core with exact binary sizes, services written in different languages interoperate out of the box:
 
 ```text
   Python Service                                 Go / Node.js / Rust Service
@@ -537,7 +539,7 @@ Because every binding calls the same Rust C ABI with canonical binary sizes, you
 
 | Symptom | Fix |
 | :--- | :--- |
-| `Library not loaded: libqrypton_ffi.dylib` / `.so` | Export `QRYPTON_LIB_PATH` pointing to the built `libqrypton_ffi.*` file, or pass `-Wl,-rpath,"$LIB_DIR"` when compiling C/C++/Node/Java bridges. |
+| `Library not loaded: libqrypton_ffi.dylib` / `.so` | Export `QRYPTON_LIB_PATH` pointing to your `libqrypton_ffi.*` file, or pass `-Wl,-rpath,"$LIB_DIR"` when compiling C/C++/Node/Java bridges. |
 | Node.js `SyntaxError: Unexpected identifier 'rng'` on `using rng` | Use `try { ... } finally { rng.close(); }` (works on Node 18/20/22/24+) instead of `using`. |
 | Go `cgo: C compiler not found` or link error | Ensure `CGO_ENABLED=1` and that `cargo build --release --locked -p qrypton-ffi` was run inside `$QRYPTON_ROOT`. |
 | `QryptonError: authentication failed` across services | Confirm both sides pass byte-identical `aad` and didn't truncate or double-encode base64 bytes. |
@@ -547,6 +549,6 @@ Because every binding calls the same Rust C ABI with canonical binary sizes, you
 ## Related Guides
 
 - **[Getting Started](https://github.com/code-alchemica/qrypton/wiki/Getting-Started)** — Cargo features, SHA-256 verification, and building from source
-- **[Rust Usage Guide](https://github.com/code-alchemica/qrypton/wiki/Rust-Usage-Guide)** — Envelopes, STREAM files, PQ Double Ratchet, SLH-DSA, and `LockedSecret`
-- **[Password Security Guide](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide)** — Argon2id / `scrypt` + Qrypton CMT-4 AEAD vaults & peppered database auth across languages
+- **[How to Use in Rust](https://github.com/code-alchemica/qrypton/wiki/Rust-Usage-Guide)** — Envelopes, STREAM files, PQ Double Ratchet, SLH-DSA, and `LockedSecret`
+- **[How to Use for Passwords](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide)** — Argon2id / `scrypt` + Qrypton CMT-4 AEAD vaults & peppered database auth across languages
 - **[Wire Format & Security Model](https://github.com/code-alchemica/qrypton/wiki/Wire-Format-and-Security-Model)** — Exact `"QRYP"` framing and C ABI `QryptonStatus` error codes

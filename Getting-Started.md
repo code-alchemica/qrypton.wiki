@@ -79,7 +79,7 @@ cargo build --release --locked -p qrypton-ffi
 
 ## Next Steps
 
-- **[Rust Usage Guide](https://github.com/code-alchemica/qrypton/wiki/Rust-Usage-Guide)** — Envelopes, STREAM, PQ Double Ratchet, AEAD, SLH-DSA, and `LockedSecret`
-- **[Multi-Language Bindings](https://github.com/code-alchemica/qrypton/wiki/Multi-Language-Bindings)** — C11, C++20, Python 3, Go, Node.js/TypeScript, Java, Swift 6, C#/.NET, Ruby
-- **[Password Security Guide](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide)** — Argon2id/scrypt PBE vaults & peppered database password auth
+- **[How to Use in Rust](https://github.com/code-alchemica/qrypton/wiki/Rust-Usage-Guide)** — Envelopes, STREAM, PQ Double Ratchet, AEAD, SLH-DSA, and `LockedSecret`
+- **[How to Use in Other Languages](https://github.com/code-alchemica/qrypton/wiki/How-to-Use-in-Other-Languages)** — Python 3, Node.js/TypeScript, Go, Java, C#/.NET, Swift 6, Ruby, C++20, and C11
+- **[How to Use for Passwords](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide)** — Argon2id/scrypt PBE vaults & peppered database password auth
 - **[Wire Format & Security Model](https://github.com/code-alchemica/qrypton/wiki/Wire-Format-and-Security-Model)** — `"QRYP"` binary wire format, error codes, and key rotation

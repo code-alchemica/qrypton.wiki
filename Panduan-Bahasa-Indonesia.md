@@ -156,7 +156,7 @@ try {
 }
 ```
 
-Untuk panduan lengkap **C11, C++20, Java, Swift 6, C#/.NET, dan Ruby**, buka halaman **[Multi-Language Bindings](https://github.com/code-alchemica/qrypton/wiki/Multi-Language-Bindings)** serta repositori benchmark & demo **[`fabrianivan/qrypton-demo`](https://github.com/fabrianivan/qrypton-demo)**.
+Untuk panduan lengkap **Python 3, Node.js/TypeScript, Go, Java, C#/.NET, Swift 6, Ruby, C++20, dan C11**, buka halaman **[How to Use in Other Languages](https://github.com/code-alchemica/qrypton/wiki/How-to-Use-in-Other-Languages)** serta repositori benchmark & demo **[`fabrianivan/qrypton-demo`](https://github.com/fabrianivan/qrypton-demo)**.
 
 ---
 
@@ -202,5 +202,5 @@ Untuk contoh lengkap **Rust, Python 3, Node.js/TypeScript, Go, C#/.NET, Java, C+
 
 ## 6. Halaman Dokumentasi Lainnya & Lisensi
 
-- **[Getting Started](https://github.com/code-alchemica/qrypton/wiki/Getting-Started)** · **[Rust Usage Guide](https://github.com/code-alchemica/qrypton/wiki/Rust-Usage-Guide)** · **[Multi-Language Bindings](https://github.com/code-alchemica/qrypton/wiki/Multi-Language-Bindings)** · **[Password Security Guide](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide)** · **[Wire Format & Security Model](https://github.com/code-alchemica/qrypton/wiki/Wire-Format-and-Security-Model)**
+- **[Getting Started](https://github.com/code-alchemica/qrypton/wiki/Getting-Started)** · **[How to Use in Rust](https://github.com/code-alchemica/qrypton/wiki/Rust-Usage-Guide)** · **[How to Use in Other Languages](https://github.com/code-alchemica/qrypton/wiki/How-to-Use-in-Other-Languages)** · **[How to Use for Passwords](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide)** · **[Wire Format & Security Model](https://github.com/code-alchemica/qrypton/wiki/Wire-Format-and-Security-Model)**
 - **Dual-license (`Apache-2.0 OR MIT`)** — bebas pilih salah satu: **[Apache-2.0](https://github.com/code-alchemica/qrypton/blob/main/LICENSE-APACHE)** (dengan hibah paten eksplisit untuk komersial/enterprise) atau **[MIT](https://github.com/code-alchemica/qrypton/blob/main/LICENSE-MIT)** (lisensi permisif ringkas) untuk proyek *open-source* maupun komersial.
