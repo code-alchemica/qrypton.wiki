@@ -35,4 +35,4 @@ Welcome to the official documentation wiki for **[Qrypton](https://github.com/co
 ## Live Benchmarks, Red-Team Demos & License
 
 - Explore real release benchmarks, scatter-dot charts, 10-language FFI measurements, runnable password demos, and 12 live attack simulations in **[`fabrianivan/qrypton-demo`](https://github.com/fabrianivan/qrypton-demo)**.
-- Dual-licensed under **[Apache-2.0](https://github.com/code-alchemica/qrypton/blob/main/LICENSE-APACHE)** or **[MIT](https://github.com/code-alchemica/qrypton/blob/main/LICENSE-MIT)**.
+- **Dual-licensed (`Apache-2.0 OR MIT`)** — choose either **[Apache-2.0](https://github.com/code-alchemica/qrypton/blob/main/LICENSE-APACHE)** (explicit patent grant, ideal for enterprise/commercial use) or **[MIT](https://github.com/code-alchemica/qrypton/blob/main/LICENSE-MIT)** (short permissive license) for open-source or commercial projects.
