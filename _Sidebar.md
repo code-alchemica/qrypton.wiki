@@ -5,6 +5,7 @@
 - [[Getting Started|Getting-Started]]
 - [[Rust Usage Guide|Rust-Usage-Guide]]
 - [[Multi-Language Bindings|Multi-Language-Bindings]]
+- [[Password Security Guide|Password-Security-Guide]]
 - [[Wire Format & Security Model|Wire-Format-and-Security-Model]]
 
 **Bahasa Indonesia**

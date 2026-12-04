@@ -15,6 +15,7 @@ Selamat datang di panduan lengkap **[Qrypton](https://github.com/code-alchemica/
 | **Enkripsi file / backup besar secara streaming** (RAM konstan, anti-truncation) | `seal_stream` / `open_stream` | `0x0003` |
 | **Sesi komunikasi dua arah dengan PFS & Post-Compromise Security** | `QryptonSession` (`initiate` / `respond` / `encrypt_message` / `ratchet_send`) | `0x0004` |
 | **Tanda tangan firmware / Root CA jangka panjang** (murni berbasis hash) | `qrypton::sig::root::SlhDsa256f*` / `SlhDsa256s*` | FIPS 205 |
+| **Enkripsi berbasis password (PBE) & simpan hash password DB dengan pepper** | Argon2id / scrypt + `QryptonAeadKey` ([Password Security Guide](Password-Security-Guide)) | CMT-4 AEAD |
 
 ---
 
@@ -148,3 +149,43 @@ secureZero(pt);
 ```
 
 Untuk panduan lengkap **C11, C++20, Java, Swift 6, C#/.NET, dan Ruby**, buka halaman **[[Multi-Language Bindings|Multi-Language-Bindings]]** serta repositori benchmark & demo **[`fabrianivan/qrypton-demo`](https://github.com/fabrianivan/qrypton-demo)**.
+
+---
+
+## 5. Keamanan Password (Argon2id + Qrypton CMT-4 AEAD)
+
+Password manusia memiliki entropi rendah — **jangan pernah** meng-hash password secara langsung dengan SHA-3 atau HKDF untuk membuat kunci Qrypton. Selalu gabungkan KDF *memory-hard* (**Argon2id** 64 MiB / `t=3` / `p=1`, atau **`scrypt`** stdlib pada Python/Node.js) dengan **Qrypton CMT-4 AEAD**.
+
+### A. Pola 1 — Password-Based Encryption (Backup Seed / Vault Terenkripsi)
+1. Buat `salt` acak 32 byte dari `QryptonRng`.
+2. Susun header `QPBE || m_kib || t_cost || p_lanes || salt` dan ikatkan bersama konteks aplikasi ke dalam **AAD** (mencegah serangan *KDF parameter downgrade* & *cross-context replay*).
+3. Turunkan kunci 32 byte menggunakan **Argon2id**, bungkus dengan `QryptonAeadKey::from_bytes`, lalu enkripsi data (misalnya backup seed 96 byte `QryptonSecretKey`).
+4. Saat dekripsi, wajib cek batas minimum parameter KDF (`m_kib >= 16384`, `t_cost >= 2`) sebelum menjalankan Argon2id, dan langsung *zeroize* password & kunci sementara.
+
+### B. Pola 2 — Penyimpanan Password Database dengan Pepper Server Qrypton
+1. Hash password user dengan **Argon2id** (salt unik 16 byte per user) menghasilkan string PHC.
+2. Enkripsi string PHC tersebut memakai `pepper_key: QryptonAeadKey` (yang disimpan di HSM/KMS, **bukan** di database) dengan `AAD = "qrypton-pwd-hash-v1|user=<user_id>"`.
+3. **Keunggulan keamanan:**
+   - Kebocoran dump database tidak dapat di-crack secara offline dengan GPU tanpa `pepper_key`.
+   - Menukar hash antar akun (`user_A` → `user_B`) otomatis ditolak (`AuthenticationFailed`) karena `user_id` terikat di AAD.
+   - **Rotasi pepper offline tanpa tahu password user:** cukup dekripsi dengan `pepper_v1` dan enkripsi ulang dengan `pepper_v2` di background job!
+
+### Contoh Cepat Python 3 (`hashlib.scrypt` + `qrypton.AeadKey`)
+
+```python
+import hashlib, hmac, qrypton
+
+def simpan_password(pepper: qrypton.AeadKey, user_id: str, password: bytes, rng: qrypton.Rng) -> bytes:
+    salt = rng.random_bytes(16)
+    dk = hashlib.scrypt(password, salt=salt, n=2**15, r=8, p=1, maxmem=64 * 1024 * 1024, dklen=32)
+    record = f"scrypt$32768$8$1${salt.hex()}${dk.hex()}".encode("ascii")
+    return pepper.encrypt(record, f"qrypton-pwd-v1|user={user_id}".encode(), rng)
+
+def verifikasi_password(pepper: qrypton.AeadKey, user_id: str, kandidat: bytes, blob: bytes) -> bool:
+    record = pepper.decrypt(blob, f"qrypton-pwd-v1|user={user_id}".encode()).decode("ascii")
+    _, n, r, p, salt_hex, dk_hex = record.split("$")
+    calc = hashlib.scrypt(kandidat, salt=bytes.fromhex(salt_hex), n=int(n), r=int(r), p=int(p), maxmem=128 * 1024 * 1024, dklen=32)
+    return hmac.compare_digest(calc, bytes.fromhex(dk_hex))
+```
+
+Untuk contoh lengkap **Rust, Python 3, Node.js/TypeScript, Go, C#/.NET, Java, C++20, C11, serta arsitektur Split-Privilege Suite `0x0002`**, buka halaman **[[Password Security Guide|Password-Security-Guide]]** atau jalankan [`examples/06_password_vault_and_auth.rs`](https://github.com/fabrianivan/qrypton-demo/blob/main/examples/06_password_vault_and_auth.rs) di `fabrianivan/qrypton-demo`.

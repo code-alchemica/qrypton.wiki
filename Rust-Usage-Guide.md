@@ -174,3 +174,11 @@ fn seed_roundtrip(rng: &mut QryptonRng) -> Result<()> {
 ```
 
 When compiled with `--features region`, wrap sensitive raw secrets in `qrypton::LockedSecret<32>` to pin memory pages in physical RAM (`mlock` / `VirtualLock`) and deterministically wipe them *before* unlocking on `Drop`.
+
+---
+
+## 8. Password-Based Encryption & Database Password Auth
+
+Never feed raw passwords directly into SHA-3 or HKDF. Combine **Argon2id (64 MiB, `t=3`, `p=1`)** with `QryptonAeadKey` for encrypted key backups (PBE) and HSM-peppered database password storage with `user_id` bound in AAD.
+
+See the complete guide (Rust + multi-language examples & offline pepper rotation) in **[[Password Security Guide|Password-Security-Guide]]**, or run [`examples/06_password_vault_and_auth.rs`](https://github.com/fabrianivan/qrypton-demo/blob/main/examples/06_password_vault_and_auth.rs) in `fabrianivan/qrypton-demo`.

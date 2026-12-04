@@ -240,3 +240,11 @@ end
 Because every binding delegates to `libqrypton_ffi` with exact canonical wire layouts:
 - Public keys (`1600 B` KEM, `2624 B` VerifyingKey), ciphertexts, envelopes (`QRYP...`), and PQ Double Ratchet handshake messages (`3200 B`) are **100% interchangeable** across all 10 languages.
 - Run `./scripts/verify_all_bindings.sh` to see a live **Python → Node.js → Ruby** authenticated envelope relay in action.
+
+---
+
+## Password Vaults & Database Password Auth Across Languages
+
+Looking for **Password-Based Encryption (Argon2id / scrypt + Qrypton CMT-4 AEAD)** or **Database Password Hashing with Qrypton Server Pepper-at-Rest** in Rust, Python 3, Node.js/TypeScript, Go, C#/.NET, Java, C++20, and C11?
+
+See the dedicated **[[Password Security Guide|Password-Security-Guide]]**.
