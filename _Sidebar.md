@@ -1,17 +1,18 @@
 ### Qrypton Wiki
 
 **English Guides**
-- [[Home]]
-- [[Getting Started|Getting-Started]]
-- [[Rust Usage Guide|Rust-Usage-Guide]]
-- [[Multi-Language Bindings|Multi-Language-Bindings]]
-- [[Password Security Guide|Password-Security-Guide]]
-- [[Wire Format & Security Model|Wire-Format-and-Security-Model]]
+- [Home](https://github.com/code-alchemica/qrypton/wiki/Home)
+- [Getting Started](https://github.com/code-alchemica/qrypton/wiki/Getting-Started)
+- [Rust Usage Guide](https://github.com/code-alchemica/qrypton/wiki/Rust-Usage-Guide)
+- [Multi-Language Bindings](https://github.com/code-alchemica/qrypton/wiki/Multi-Language-Bindings)
+- [Password Security Guide](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide)
+- [Wire Format & Security Model](https://github.com/code-alchemica/qrypton/wiki/Wire-Format-and-Security-Model)
 
 **Bahasa Indonesia**
-- [[Panduan Bahasa Indonesia|Panduan-Bahasa-Indonesia]]
+- [Panduan Bahasa Indonesia](https://github.com/code-alchemica/qrypton/wiki/Panduan-Bahasa-Indonesia)
 
-**External Links**
+**Project & Releases**
 - [Repository (`code-alchemica/qrypton`)](https://github.com/code-alchemica/qrypton)
 - [Release `v0.1.0`](https://github.com/code-alchemica/qrypton/releases/tag/v0.1.0)
 - [Benchmarks & Demo (`fabrianivan/qrypton-demo`)](https://github.com/fabrianivan/qrypton-demo)
+- [License (`Apache-2.0` / `MIT`)](https://github.com/code-alchemica/qrypton/blob/main/LICENSE-APACHE)

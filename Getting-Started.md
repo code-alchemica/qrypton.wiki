@@ -1,6 +1,6 @@
 # Getting Started
 
-**Language:** **English** | [[Bahasa Indonesia|Panduan-Bahasa-Indonesia]]
+**Language:** **English** | [Bahasa Indonesia](https://github.com/code-alchemica/qrypton/wiki/Panduan-Bahasa-Indonesia)
 
 ---
 
@@ -35,7 +35,7 @@ qrypton = { git = "https://github.com/code-alchemica/qrypton.git", tag = "v0.1.0
 
 ## 2. Using Prebuilt Native Binaries (`libqrypton_ffi`) for Non-Rust Languages
 
-Download the official `v0.1.0` release artifact and **always verify its SHA-256 digest** before loading:
+For **macOS Apple Silicon (`aarch64-apple-darwin`)**, download the official `v0.1.0` release artifact and **always verify its SHA-256 digest** before loading *(on Linux or Windows, build `libqrypton_ffi` from source in Section 3)*:
 
 ```bash
 curl -fsSLO https://github.com/code-alchemica/qrypton/releases/download/v0.1.0/qrypton-0.1.0-aarch64-apple-darwin.tar.gz
@@ -75,4 +75,11 @@ cargo build --release --locked -p qrypton-ffi
 ./scripts/verify_all_bindings.sh
 ```
 
-Next: read the **[[Rust Usage Guide|Rust-Usage-Guide]]** or **[[Multi-Language Bindings|Multi-Language-Bindings]]**.
+---
+
+## Next Steps
+
+- **[Rust Usage Guide](https://github.com/code-alchemica/qrypton/wiki/Rust-Usage-Guide)** — Envelopes, STREAM, PQ Double Ratchet, AEAD, SLH-DSA, and `LockedSecret`
+- **[Multi-Language Bindings](https://github.com/code-alchemica/qrypton/wiki/Multi-Language-Bindings)** — C11, C++20, Python 3, Go, Node.js/TypeScript, Java, Swift 6, C#/.NET, Ruby
+- **[Password Security Guide](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide)** — Argon2id/scrypt PBE vaults & peppered database password auth
+- **[Wire Format & Security Model](https://github.com/code-alchemica/qrypton/wiki/Wire-Format-and-Security-Model)** — `"QRYP"` binary wire format, error codes, and key rotation

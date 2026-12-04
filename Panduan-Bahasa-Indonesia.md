@@ -1,6 +1,6 @@
 # Panduan Penggunaan Qrypton (Bahasa Indonesia)
 
-**Bahasa:** [[English|Home]] | **Bahasa Indonesia**
+**Bahasa:** [English](https://github.com/code-alchemica/qrypton/wiki/Home) | **Bahasa Indonesia**
 
 Selamat datang di panduan lengkap **[Qrypton](https://github.com/code-alchemica/qrypton)** — library kriptografi **Hybrid Post-Quantum Zero-Trust** berbasis Rust (`#![forbid(unsafe_code)]`) yang menggabungkan algoritma klasik teruji dengan standar final **NIST PQC (FIPS 203 ML-KEM-1024, FIPS 204 ML-DSA-87, FIPS 205 SLH-DSA)** serta mendukung **10 bahasa pemrograman**.
 
@@ -15,7 +15,7 @@ Selamat datang di panduan lengkap **[Qrypton](https://github.com/code-alchemica/
 | **Enkripsi file / backup besar secara streaming** (RAM konstan, anti-truncation) | `seal_stream` / `open_stream` | `0x0003` |
 | **Sesi komunikasi dua arah dengan PFS & Post-Compromise Security** | `QryptonSession` (`initiate` / `respond` / `encrypt_message` / `ratchet_send`) | `0x0004` |
 | **Tanda tangan firmware / Root CA jangka panjang** (murni berbasis hash) | `qrypton::sig::root::SlhDsa256f*` / `SlhDsa256s*` | FIPS 205 |
-| **Enkripsi berbasis password (PBE) & simpan hash password DB dengan pepper** | Argon2id / scrypt + `QryptonAeadKey` ([Password Security Guide](Password-Security-Guide)) | CMT-4 AEAD |
+| **Enkripsi berbasis password (PBE) & simpan hash password DB dengan pepper** | Argon2id / scrypt + `QryptonAeadKey` ([Password Security Guide](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide)) | CMT-4 AEAD |
 
 ---
 
@@ -30,6 +30,7 @@ qrypton = { git = "https://github.com/code-alchemica/qrypton.git", tag = "v0.1.0
 
 ### B. Bahasa Non-Rust (Unduh Biner Resmi `v0.1.0` + Verifikasi SHA-256)
 
+Untuk **macOS Apple Silicon (`aarch64-apple-darwin`)**:
 ```bash
 curl -fsSLO https://github.com/code-alchemica/qrypton/releases/download/v0.1.0/qrypton-0.1.0-aarch64-apple-darwin.tar.gz
 curl -fsSLO https://github.com/code-alchemica/qrypton/releases/download/v0.1.0/SHA256SUMS.txt
@@ -37,7 +38,7 @@ grep qrypton-0.1.0-aarch64-apple-darwin.tar.gz SHA256SUMS.txt | shasum -a 256 -c
 tar -xzf qrypton-0.1.0-aarch64-apple-darwin.tar.gz
 ```
 
-Atau bangun dari source pada Linux/macOS/Windows:
+Atau bangun dari source pada **Linux / macOS / Windows** (Rust 1.85+):
 ```bash
 git clone https://github.com/code-alchemica/qrypton.git
 cd qrypton
@@ -148,7 +149,7 @@ const pt = openAuthenticated(alice.verifyingKey, bob, env, Buffer.from("aad"));
 secureZero(pt);
 ```
 
-Untuk panduan lengkap **C11, C++20, Java, Swift 6, C#/.NET, dan Ruby**, buka halaman **[[Multi-Language Bindings|Multi-Language-Bindings]]** serta repositori benchmark & demo **[`fabrianivan/qrypton-demo`](https://github.com/fabrianivan/qrypton-demo)**.
+Untuk panduan lengkap **C11, C++20, Java, Swift 6, C#/.NET, dan Ruby**, buka halaman **[Multi-Language Bindings](https://github.com/code-alchemica/qrypton/wiki/Multi-Language-Bindings)** serta repositori benchmark & demo **[`fabrianivan/qrypton-demo`](https://github.com/fabrianivan/qrypton-demo)**.
 
 ---
 
@@ -188,4 +189,11 @@ def verifikasi_password(pepper: qrypton.AeadKey, user_id: str, kandidat: bytes, 
     return hmac.compare_digest(calc, bytes.fromhex(dk_hex))
 ```
 
-Untuk contoh lengkap **Rust, Python 3, Node.js/TypeScript, Go, C#/.NET, Java, C++20, C11, serta arsitektur Split-Privilege Suite `0x0002`**, buka halaman **[[Password Security Guide|Password-Security-Guide]]** atau jalankan [`examples/06_password_vault_and_auth.rs`](https://github.com/fabrianivan/qrypton-demo/blob/main/examples/06_password_vault_and_auth.rs) di `fabrianivan/qrypton-demo`.
+Untuk contoh lengkap **Rust, Python 3, Node.js/TypeScript, Go, C#/.NET, Java, C++20, C11, serta arsitektur Split-Privilege Suite `0x0002`**, buka halaman **[Password Security Guide](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide)** atau jalankan [`examples/06_password_vault_and_auth.rs`](https://github.com/fabrianivan/qrypton-demo/blob/main/examples/06_password_vault_and_auth.rs) di [`fabrianivan/qrypton-demo`](https://github.com/fabrianivan/qrypton-demo).
+
+---
+
+## 6. Halaman Dokumentasi Lainnya & Lisensi
+
+- **[Getting Started](https://github.com/code-alchemica/qrypton/wiki/Getting-Started)** · **[Rust Usage Guide](https://github.com/code-alchemica/qrypton/wiki/Rust-Usage-Guide)** · **[Multi-Language Bindings](https://github.com/code-alchemica/qrypton/wiki/Multi-Language-Bindings)** · **[Password Security Guide](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide)** · **[Wire Format & Security Model](https://github.com/code-alchemica/qrypton/wiki/Wire-Format-and-Security-Model)**
+- Dual-licensed di bawah **[Apache-2.0](https://github.com/code-alchemica/qrypton/blob/main/LICENSE-APACHE)** atau **[MIT](https://github.com/code-alchemica/qrypton/blob/main/LICENSE-MIT)**.

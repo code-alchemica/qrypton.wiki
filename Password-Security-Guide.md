@@ -1,6 +1,6 @@
 # Password Security Guide (PBE Vaults & Peppered Database Auth)
 
-**Language:** **English** | [[Bahasa Indonesia|Panduan-Bahasa-Indonesia#5-keamanan-password-argon2id--qrypton-cmt-4-aead]]
+**Language:** **English** | [Bahasa Indonesia](https://github.com/code-alchemica/qrypton/wiki/Panduan-Bahasa-Indonesia#5-keamanan-password-argon2id--qrypton-cmt-4-aead)
 
 Human passwords have low entropy and must **never** be passed directly into a fast hash or KDF (like SHA-3 or HKDF) to derive a Qrypton encryption key. Instead, pair a **memory-hard Password KDF** (**Argon2id** per OWASP, or **`scrypt`** when restricted to language standard libraries) with **Qrypton's CMT-4 Key-Committing XChaCha20-Poly1305 AEAD** or **Suite `0x0002` Signcrypted Envelopes**.
 

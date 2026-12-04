@@ -1,6 +1,6 @@
 # Rust Usage Guide
 
-**Language:** **English** | [[Bahasa Indonesia|Panduan-Bahasa-Indonesia]]
+**Language:** **English** | [Bahasa Indonesia](https://github.com/code-alchemica/qrypton/wiki/Panduan-Bahasa-Indonesia)
 
 Every function in Qrypton returns `qrypton::Result<T>` (`Result<T, QryptonError>`) with **zero panics** on untrusted network input. Always initialize process hardening once at startup and keep a single `QryptonRng` per thread.
 
@@ -118,8 +118,7 @@ fn ratchet_session(rng: &mut QryptonRng) -> Result<()> {
 
 ```rust
 use qrypton::aead;
-use qrypton::types::{QryptonAeadKey, QryptonNonce};
-use qrypton::{QryptonRng, Result};
+use qrypton::{QryptonAeadKey, QryptonNonce, QryptonRng, Result};
 
 fn aead_example(rng: &mut QryptonRng) -> Result<()> {
     let key = QryptonAeadKey::generate(rng)?;
@@ -181,4 +180,4 @@ When compiled with `--features region`, wrap sensitive raw secrets in `qrypton::
 
 Never feed raw passwords directly into SHA-3 or HKDF. Combine **Argon2id (64 MiB, `t=3`, `p=1`)** with `QryptonAeadKey` for encrypted key backups (PBE) and HSM-peppered database password storage with `user_id` bound in AAD.
 
-See the complete guide (Rust + multi-language examples & offline pepper rotation) in **[[Password Security Guide|Password-Security-Guide]]**, or run [`examples/06_password_vault_and_auth.rs`](https://github.com/fabrianivan/qrypton-demo/blob/main/examples/06_password_vault_and_auth.rs) in `fabrianivan/qrypton-demo`.
+See the complete guide (Rust + multi-language examples & offline pepper rotation) in **[Password Security Guide](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide)**, or run [`examples/06_password_vault_and_auth.rs`](https://github.com/fabrianivan/qrypton-demo/blob/main/examples/06_password_vault_and_auth.rs) in [`fabrianivan/qrypton-demo`](https://github.com/fabrianivan/qrypton-demo).

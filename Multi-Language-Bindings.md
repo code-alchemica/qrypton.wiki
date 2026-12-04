@@ -1,18 +1,19 @@
 # Multi-Language Bindings (9 Foreign Languages + Rust)
 
-**Language:** **English** | [[Bahasa Indonesia|Panduan-Bahasa-Indonesia]]
+**Language:** **English** | [Bahasa Indonesia](https://github.com/code-alchemica/qrypton/wiki/Panduan-Bahasa-Indonesia)
 
 All foreign bindings call the hardened Rust C11 ABI (`libqrypton_ffi.dylib` / `.so` / `.dll` + `include/qrypton.h`). Every language produces **100% identical `"QRYP"` wire envelopes** — an envelope sealed in Python can be verified and decrypted in Go, Node.js, Java, Swift, C#, Ruby, C, or C++20.
 
-> **Prerequisite:** Either download the prebuilt library from [Release `v0.1.0`](https://github.com/code-alchemica/qrypton/releases/tag/v0.1.0) or build it via `cargo build --release -p qrypton-ffi`.
+> **Prerequisite:** Either download the prebuilt macOS ARM64 library from [Release `v0.1.0`](https://github.com/code-alchemica/qrypton/releases/tag/v0.1.0) or build from source on Linux/macOS/Windows via `cargo build --release --locked -p qrypton-ffi`.
 
 ---
 
 ## 1. C11
 
-Compile:
+Compile & run:
 ```bash
 cc -std=c11 -O3 -Iinclude app.c -Ltarget/release -lqrypton_ffi -Wl,-rpath,target/release -o app
+./app
 ```
 
 ```c
@@ -53,9 +54,10 @@ int main(void) {
 
 ## 2. C++20 (Header-Only RAII)
 
-Compile:
+Compile & run:
 ```bash
 c++ -std=c++20 -O3 -Iinclude -Ibindings/cpp app.cpp -Ltarget/release -lqrypton_ffi -Wl,-rpath,target/release -o app
+./app
 ```
 
 ```cpp
@@ -105,6 +107,11 @@ with qrypton.Rng() as rng, \
 
 ## 4. Go (`cgo`)
 
+In your project's `go.mod`, point `github.com/qrypton/qrypton-go` to your local checkout of `bindings/go`:
+```text
+replace github.com/qrypton/qrypton-go => /path/to/qrypton/bindings/go
+```
+
 ```go
 package main
 
@@ -134,9 +141,16 @@ Build the native addon once (zero npm dependencies):
 ```bash
 NODE_INC=$(node -e "const p=require('path'); console.log(p.resolve(process.execPath, '../../include/node'))")
 mkdir -p bindings/node/build
+
+# macOS:
 cc -O3 -bundle -undefined dynamic_lookup -Iinclude -I"$NODE_INC" \
   bindings/node/native/qrypton_napi.c -Ltarget/release -lqrypton_ffi \
   -Wl,-rpath,@loader_path/../../../target/release -o bindings/node/build/qrypton.node
+
+# Linux:
+# cc -O3 -shared -fPIC -Iinclude -I"$NODE_INC" \
+#   bindings/node/native/qrypton_napi.c -Ltarget/release -lqrypton_ffi \
+#   -Wl,-rpath,'$ORIGIN/../../../target/release' -o bindings/node/build/qrypton.node
 ```
 
 ```ts
@@ -155,6 +169,17 @@ secureZero(pt);
 ---
 
 ## 6. Java (JDK 17+ JNI + `AutoCloseable`)
+
+Build the JNI bridge once (zero Maven/Gradle dependencies):
+```bash
+mkdir -p bindings/java/build
+javac -d bindings/java/build bindings/java/src/io/qrypton/Qrypton.java
+
+# macOS (replace darwin with linux and .dylib with .so on Linux):
+cc -O3 -shared -fPIC -Iinclude -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/darwin" \
+  bindings/java/native/qrypton_jni.c -Ltarget/release -lqrypton_ffi \
+  -Wl,-rpath,@loader_path/../../../target/release -o bindings/java/build/libqrypton_jni.dylib
+```
 
 ```java
 import io.qrypton.Qrypton;
@@ -175,6 +200,11 @@ try (var rng = new Qrypton.Rng();
 ---
 
 ## 7. Swift 6 (SwiftPM)
+
+Run directly via Swift Package Manager from `bindings/swift`:
+```bash
+cd bindings/swift && swift run QryptonCheck
+```
 
 ```swift
 import Foundation
@@ -198,6 +228,11 @@ print(String(data: pt, encoding: .utf8)!)
 
 ## 8. C# / .NET (`SafeHandle` + `using`)
 
+```bash
+export QRYPTON_LIB_PATH=/path/to/libqrypton_ffi.dylib  # or .so / .dll
+dotnet run --project bindings/csharp/Qrypton.Tests
+```
+
 ```csharp
 using System.Text;
 using Qrypton;
@@ -215,6 +250,10 @@ QryptonCrypto.SecureZero(pt);
 ---
 
 ## 9. Ruby (Stdlib `Fiddle`, Zero Gems)
+
+```bash
+export QRYPTON_LIB_PATH=/path/to/libqrypton_ffi.dylib  # or .so / .dll
+```
 
 ```ruby
 require_relative "bindings/ruby/lib/qrypton"
@@ -247,4 +286,4 @@ Because every binding delegates to `libqrypton_ffi` with exact canonical wire la
 
 Looking for **Password-Based Encryption (Argon2id / scrypt + Qrypton CMT-4 AEAD)** or **Database Password Hashing with Qrypton Server Pepper-at-Rest** in Rust, Python 3, Node.js/TypeScript, Go, C#/.NET, Java, C++20, and C11?
 
-See the dedicated **[[Password Security Guide|Password-Security-Guide]]**.
+See the dedicated **[Password Security Guide](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide)**.

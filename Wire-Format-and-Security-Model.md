@@ -1,6 +1,6 @@
 # Wire Format & Security Model
 
-**Language:** **English** | [[Bahasa Indonesia|Panduan-Bahasa-Indonesia]]
+**Language:** **English** | [Bahasa Indonesia](https://github.com/code-alchemica/qrypton/wiki/Panduan-Bahasa-Indonesia)
 
 ---
 
@@ -64,7 +64,11 @@ Errors never leak which sub-algorithm failed or secret byte positions:
 | `9` | `QRYPTON_ERR_CONTEXT_TOO_LONG` | `ContextTooLong` | Application context > 255 bytes |
 | `10` | `QRYPTON_ERR_LIMIT_EXCEEDED` | `LimitExceeded` | Payload > 64 MiB or message/chunk counter cap hit |
 | `11` | `QRYPTON_ERR_INVALID_STATE` | `InvalidState` | Truncated stream, closed handle, or consumed single-use session |
+| `12` | `QRYPTON_ERR_CRYPTO_FAILURE` | `CryptoFailure` | Underlying cryptographic primitive failure |
+| `13` | `QRYPTON_ERR_HARDENING_UNAVAILABLE` | `HardeningUnavailable` | OS memory locking (`mlock`) or `rlimit` hardening unavailable |
+| `14` | `QRYPTON_ERR_IO` | `Io` | Stream reader/writer I/O error |
 | `15` | `QRYPTON_ERR_NULL_POINTER` | *(FFI only)* | Required pointer argument was `NULL` |
+| `99` | `QRYPTON_ERR_INTERNAL` | *(FFI only)* | Caught Rust panic or unexpected internal FFI fault |
 
 ---
 
@@ -74,4 +78,5 @@ Errors never leak which sub-algorithm failed or secret byte positions:
 2. **Rotation Cadence**:
    - Static KEM keys (`QryptonSecretKey`): every **30–90 days**; always prefer `QryptonSession` with periodic `ratchet_send` for long-lived connections.
    - Identity Signing keys (`QryptonSigningKey`): every **90–180 days**, signed by an offline **SLH-DSA-SHAKE-256s** Root CA.
+   - Server Password Pepper (`QryptonAeadKey`): rotate offline at any cadence using AEAD re-wrapping ([Password Security Guide](https://github.com/code-alchemica/qrypton/wiki/Password-Security-Guide#pattern-2--database-password-auth-with-qrypton-server-pepper-at-rest)).
 3. **Host Hardening**: Always invoke `harden_process()` at startup, disable OS swap, keep `panic = "unwind"`, and wrap any exported seed (`export_seed()`) exclusively inside an HSM/KMS envelope.
